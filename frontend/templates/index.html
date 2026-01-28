@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mr Doctor AI</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>Mr Doctor AI Health Assistant</h1>
+
+<input id="med" placeholder="Medicine name">
+<button onclick="search()">Search</button>
+<button onclick="speak()">Speak</button>
+<p id="res"></p>
+
+<h3>Upload Medicine Image</h3>
+<form id="f" enctype="multipart/form-data">
+<input type="file" name="image">
+<button>Upload</button>
+</form>
+<p id="ocr"></p>
+
+<h3>Health Assistant</h3>
+<input id="sym" placeholder="Symptoms">
+<button onclick="health()">Ask</button>
+<p id="hres"></p>
+
+<script>
+function search(){
+ fetch("/search",{method:"POST",headers:{'Content-Type':'application/x-www-form-urlencoded'},
+ body:"medicine="+med.value})
+ .then(r=>r.json()).then(d=>res.innerText=d.info)
+}
+function speak(){
+ fetch("/speak",{method:"POST",headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({text:res.innerText})})
+ .then(r=>r.blob()).then(b=>new Audio(URL.createObjectURL(b)).play())
+}
+document.getElementById("f").onsubmit=e=>{
+ e.preventDefault();
+ let fd=new FormData(f);
+ fetch("/upload",{method:"POST",body:fd}).then(r=>r.json()).then(d=>ocr.innerText=d.detected_text)
+}
+function health(){
+ fetch("/health",{method:"POST",headers:{'Content-Type':'application/x-www-form-urlencoded'},
+ body:"symptom="+sym.value}).then(r=>r.json()).then(d=>hres.innerText=d.reply)
+}
+</script>
+</body>
+</html>

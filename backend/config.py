@@ -1,0 +1,15 @@
+
+# ===== ADD YOUR KEYS HERE =====
+
+AZURE_TTS_KEY = "YOUR_AZURE_TTS_KEY"
+AZURE_TTS_REGION = "YOUR_REGION"
+
+AZURE_VISION_KEY = "YOUR_AZURE_VISION_KEY"
+AZURE_VISION_ENDPOINT = "YOUR_ENDPOINT"
+
+FIREBASE_DB_URL = "https://your-project.firebaseio.com/"
+
+MYSQL_HOST = "localhost"
+MYSQL_USER = "root"
+MYSQL_PASSWORD = ""
+MYSQL_DB = "mr_doctor"
